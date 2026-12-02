@@ -1,3 +1,4 @@
+import requests , json
 """ Voorbeelden (API geeft enkel Engelse zinnen terug):
 
 Advies 1:
@@ -29,3 +30,18 @@ Print in dit geval enkel het eerste advies in de lijst.
 Maak voor dit script gebruik van de API: https://api.adviceslip.com/ .
 Alle informatie is op deze pagina terug te vinden. Je zal dus zelf moeten bepalen welk endpoint je gebruikt, en hoe deze werkt.
 """
+
+query = "teeth" 
+
+url = f"https://api.adviceslip.com/advice/search/{query} "
+response_json = requests.get(url).json()
+
+with open(r"6ICT_PROG_2026_2027\hfst_4 API\opdrachtenadviceslip.json","w") as file:
+    json.dump(response_json, file)
+
+
+if "query" not in response_json:
+    print("No advice slips found matching that search term.")
+else:
+    for advice in response_json["slips"]:
+        print("-" , advice["advice"])
